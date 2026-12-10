@@ -546,7 +546,7 @@ export function GlowingSectionIndex({
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className={`inline-flex items-center gap-2.5 text-xs font-mono tracking-wider mb-3 ${className}`}
+      className={`inline-flex items-center gap-2.5 text-[20px] font-mono tracking-wider mb-3 ${className}`}
     >
       <span className={`font-semibold tabular-nums ${accentColor}`}>{number}</span>
       <span

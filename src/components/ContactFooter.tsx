@@ -79,17 +79,25 @@ export function ContactFooter({ emailCopied, onCopyEmail }: ContactFooterProps) 
             <TiltCard className="gradient-border-card rounded-2xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#131B29]/95 backdrop-blur-md p-8 md:p-12 lg:p-14">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <StaggeredTypography className="lg:col-span-7">
-                  <GlowingSectionIndex number="05" label="CONNECT" />
+                  <GlowingSectionIndex
+                    number="05"
+                    label="CONNECT"
+                  />
+
                   <ScrollParallaxHeadline shiftX={14}>
                     <MaskRevealText delay={0.05}>
-                      <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.08] text-slate-900 dark:text-[#EAF2FF] [text-wrap:balance]">
-                        Open to engineering collaborations, research, and internships.
+                      <h2 className="text-[32px] font-black uppercase tracking-wide leading-tight text-slate-900 dark:text-[#EAF2FF]">
+                        CONTACT
                       </h2>
                     </MaskRevealText>
                   </ScrollParallaxHeadline>
+
                   <StaggeredLine>
                     <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                      Reach out directly via email or explore my repositories and professional updates on GitHub and LinkedIn.
+                      Open to engineering collaborations, research, and
+                      internships. Reach out directly via email or explore
+                      my repositories and professional updates on GitHub
+                      and LinkedIn.
                     </p>
                   </StaggeredLine>
                 </StaggeredTypography>

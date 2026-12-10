@@ -66,23 +66,40 @@
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
-  code, pre, kbd, .font-mono {
+  code,
+  pre,
+  kbd,
+  .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
 
+/* Background grid */
 .lab-grid-bg {
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-line) 1px,
+      transparent 1px
+    );
   background-size: 48px 48px;
 }
 
+/* Interactive card borders */
 .gradient-border-card {
   position: relative;
   --card-mx: 50%;
@@ -95,15 +112,20 @@
   inset: 0;
   border-radius: inherit;
   padding: 1px;
+
   background: radial-gradient(
     260px circle at var(--card-mx) var(--card-my),
     rgba(0, 229, 255, 0.7),
     rgba(139, 92, 246, 0.45) 45%,
     transparent 78%
   );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+
   opacity: 0;
   transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
@@ -114,12 +136,14 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+
   background: radial-gradient(
     340px circle at var(--card-mx) var(--card-my),
     rgba(0, 229, 255, 0.065),
     rgba(139, 92, 246, 0.03) 45%,
     transparent 72%
   );
+
   opacity: 0;
   transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
@@ -132,7 +156,7 @@
   opacity: 1;
 }
 
-/* Animated navigation link underline */
+/* Animated navigation underline */
 .nav-link-underline {
   position: relative;
 }
@@ -145,7 +169,14 @@
   bottom: -4px;
   height: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #0284c7, #00e5ff, #8b5cf6);
+
+  background: linear-gradient(
+    90deg,
+    #0284c7,
+    #00e5ff,
+    #8b5cf6
+  );
+
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -157,7 +188,7 @@
   transform: scaleX(1);
 }
 
-/* Electric animated glowing border for active 3D radial wheel card */
+/* Active project card glow */
 @property --electric-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -180,6 +211,7 @@
   inset: -1.5px;
   border-radius: inherit;
   padding: 1.5px;
+
   background: conic-gradient(
     from var(--electric-angle),
     rgba(0, 229, 255, 0.95),
@@ -188,18 +220,25 @@
     rgba(139, 92, 246, 0.85) 65%,
     rgba(0, 229, 255, 0.95)
   );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+
   animation: electric-spin 4.5s linear infinite;
   pointer-events: none;
 }
 
+/* Floating particles */
 @keyframes wheel-particle-float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 0.25;
   }
+
   50% {
     transform: translate3d(10px, -18px, 0) scale(1.25);
     opacity: 0.7;
@@ -207,24 +246,33 @@
 }
 
 .wheel-particle {
-  animation: wheel-particle-float var(--particle-duration, 7s) ease-in-out infinite;
+  animation:
+    wheel-particle-float
+    var(--particle-duration, 7s)
+    ease-in-out
+    infinite;
+
   animation-delay: var(--particle-delay, 0s);
 }
 
-/* React Bits Aurora & Dark Veil inspired atmospheric drift (compositor-only) */
+/* Atmospheric background movement */
 @keyframes aurora-drift-a {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1);
   }
+
   50% {
     transform: translate3d(6%, 5%, 0) rotate(12deg) scale(1.06);
   }
 }
 
 @keyframes aurora-drift-b {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(5%, 3%, 0) rotate(0deg) scale(1.04);
   }
+
   50% {
     transform: translate3d(-6%, -5%, 0) rotate(-14deg) scale(0.98);
   }
@@ -238,14 +286,17 @@
   animation: aurora-drift-b 30s ease-in-out infinite;
 }
 
+/* Scroll indicator */
 @keyframes scroll-cue-glide {
   0% {
     transform: translate3d(0, -100%, 0);
     opacity: 0;
   }
+
   35% {
     opacity: 1;
   }
+
   100% {
     transform: translate3d(0, 140%, 0);
     opacity: 0;
@@ -253,14 +304,19 @@
 }
 
 .animate-scroll-cue {
-  animation: scroll-cue-glide 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation:
+    scroll-cue-glide
+    2.2s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    infinite;
 }
 
-/* Orbit animations (compositor-only transforms) */
+/* Orbit animations */
 @keyframes orbit-cw {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -270,6 +326,7 @@
   from {
     transform: rotate(360deg);
   }
+
   to {
     transform: rotate(0deg);
   }
@@ -288,6 +345,7 @@
   animation-play-state: paused;
 }
 
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .animate-orbit-slow,
   .animate-orbit-reverse,
@@ -300,6 +358,7 @@
   }
 }
 
+/* Hidden scrollbars */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -309,11 +368,12 @@
   display: none;
 }
 
-/* Print stylesheet for Resume Modal */
+/* Resume printing */
 @media print {
   body.printing-resume * {
     visibility: hidden;
   }
+
   body.printing-resume .resume-modal-backdrop {
     position: static !important;
     inset: auto !important;
@@ -321,10 +381,12 @@
     padding: 0 !important;
     background: transparent !important;
   }
+
   body.printing-resume #resume-printable-sheet,
   body.printing-resume #resume-printable-sheet * {
     visibility: visible;
   }
+
   body.printing-resume #resume-printable-sheet {
     position: static !important;
     width: 100% !important;
@@ -338,7 +400,25 @@
     padding: 0 !important;
     margin: 0 !important;
   }
+
   body.printing-resume .no-print {
     display: none !important;
   }
+}
+
+/* Main section headings: 20px */
+#about h2,
+#projects h2,
+#skills h2,
+#education h2 {
+  font-size: 20px !important;
+  line-height: 1.35;
+}
+
+/* CONTACT heading below 05 CONNECT: 32px */
+#contact h2 {
+  font-size: 32px !important;
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
 }

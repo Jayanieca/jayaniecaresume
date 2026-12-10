@@ -138,7 +138,7 @@ export const PROJECTS: ProjectItem[] = [
       'Balancing microphone amplification gain to pick up low-amplitude acoustic signals without clipping or introducing excessive ambient noise before MATLAB filtering.',
     futureImprovements:
       'Add an onboard OLED display or wireless telemetry module for portable standalone waveform inspection without tethering to a workstation.',
-    conceptImage: '/src/assets/images/digital_stethoscope_hardware_1796797771626.jpg',
+    conceptImage: '/src/assets/images/digital_stethoscope_hardware_1796797771626.png',
     conceptImageAlt:
       'Concept visualization of an acoustic chestpiece wired to a microphone preamp and microcontroller prototype',
     mediaSlotNote:
@@ -223,7 +223,7 @@ export const PROJECTS: ProjectItem[] = [
       'Maintaining consistent bounding-box boundaries and balanced class representation across visually irregular or overlapping waste items.',
     futureImprovements:
       'Deploy quantized inference onto an edge camera node such as a Raspberry Pi for real-time conveyor or smart-bin sorting.',
-    conceptImage: '/src/assets/images/smart_garbage_detection_1796797773428.jpg',
+    conceptImage: '/src/assets/images/smart_garbage_detection_1796797773428.png',
     conceptImageAlt:
       'Concept visualization of an optical sensor module detecting and framing categorized recyclable items',
     mediaSlotNote:
@@ -390,6 +390,7 @@ export const PROJECTS: ProjectItem[] = [
     conceptImage: '/src/assets/images/airboard_cv_whiteboard_1796797772876.jpg',
     conceptImageAlt:
       'Concept visualization of MediaPipe hand landmark mesh sketching cyan strokes above a dark canvas',
+    githubUrl: 'https://github.com/Jayanieca/airboard-ai',
     mediaSlotNote:
       'Temporary concept render shown. Live webcam drawing screenshots and gesture demo video can be linked here.',
   },
@@ -430,6 +431,7 @@ export const PROJECTS: ProjectItem[] = [
     futureImprovements:
       'Add encrypted local JSON backup/export and custom collection folders with tag filtering.',
     schematicKind: 'shareflow',
+    githubUrl: 'https://github.com/Jayanieca/ShareFlow',
     mediaSlotNote:
       'Temporary mobile UI schematic shown. Android emulator screenshots and walkthrough screencast can be attached here.',
   },
@@ -470,6 +472,7 @@ export const PROJECTS: ProjectItem[] = [
     futureImprovements:
       'Add optional biometric app lock and reminder follow-up scheduling.',
     schematicKind: 'whowasthat',
+    githubUrl: 'https://github.com/Jayanieca/WhoWasThat',
     mediaSlotNote:
       'Temporary mobile UI schematic shown. App screenshots and feature walkthrough video can be added here.',
   },

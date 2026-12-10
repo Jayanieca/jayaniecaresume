@@ -190,7 +190,11 @@ function ImageLightbox({
             top: event.currentTarget.scrollTop,
           };
 
-          event.currentTarget.setPointerCapture(event.pointerId);
+          try {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          } catch {
+            // Ignore synthetic events without active pointer capture
+          }
         }}
         onPointerMove={(event) => {
           const gesture = gestureRef.current;
@@ -207,12 +211,16 @@ function ImageLightbox({
           const gesture = gestureRef.current;
           gestureRef.current = null;
 
-          if (
-            event.currentTarget.hasPointerCapture(event.pointerId)
-          ) {
-            event.currentTarget.releasePointerCapture(
-              event.pointerId,
-            );
+          try {
+            if (
+              event.currentTarget.hasPointerCapture(event.pointerId)
+            ) {
+              event.currentTarget.releasePointerCapture(
+                event.pointerId,
+              );
+            }
+          } catch {
+            // Ignore synthetic release errors
           }
 
           if (!gesture || zoom > 1 || images.length < 2) return;

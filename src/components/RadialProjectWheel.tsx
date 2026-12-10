@@ -531,7 +531,7 @@ export function RadialProjectWheel({
       {/* Section Header */}
       <div className="relative z-20 max-w-[1200px] mx-auto px-6 mb-4 md:mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-mono tracking-wider text-cyan-700 dark:text-[#00E5FF] mb-1">
+          <p className="text-[20px] font-mono tracking-wider text-cyan-700 dark:text-[#00E5FF] mb-1">
             02. Engineering Project Reactor · 3D Cylindrical Exhibition
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#EAF2FF] [text-wrap:balance]">
@@ -682,8 +682,13 @@ export function RadialProjectWheel({
           onMouseLeave={() => {
             ctrlRef.current.isHoveredOrFocused = false;
           }}
-          onFocusCapture={() => {
-            ctrlRef.current.isHoveredOrFocused = true;
+          onFocusCapture={(e) => {
+            if (
+              e.target instanceof HTMLElement &&
+              e.target.matches(':focus-visible')
+            ) {
+              ctrlRef.current.isHoveredOrFocused = true;
+            }
           }}
           onBlurCapture={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {

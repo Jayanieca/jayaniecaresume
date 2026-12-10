@@ -244,6 +244,9 @@ export function EducationTimeline() {
   useEffect(() => {
     if (!selectedCredential) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         if (isFullscreen) {
@@ -269,6 +272,7 @@ export function EducationTimeline() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [
@@ -573,6 +577,7 @@ export function EducationTimeline() {
               key="credential-modal"
               role="dialog"
               aria-modal="true"
+              data-lenis-prevent
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -599,10 +604,10 @@ export function EducationTimeline() {
                   duration: 0.2,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`relative w-full ${
+                className={`${
                   isFullscreen
                     ? 'fixed inset-0 z-[60] w-screen h-screen max-w-none max-h-none rounded-none border-0'
-                    : 'max-w-4xl max-h-[92vh] rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/15'
+                    : 'relative w-full max-w-4xl max-h-[92vh] rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/15'
                 } bg-white dark:bg-[#0B101D] shadow-2xl overflow-hidden flex flex-col transition-all duration-200`}
                 onClick={(event) => event.stopPropagation()}
               >
@@ -824,24 +829,23 @@ export function EducationTimeline() {
 
                         <div className="mt-1 font-semibold text-cyan-600 dark:text-[#00E5FF]">
                           {selectedCredential.grade}
-                          {' ('}
-                          {selectedCredential.classification}
-                          {')'}
+                          {selectedCredential.classification
+                            ? ` (${selectedCredential.classification})`
+                            : ''}
                         </div>
                       </div>
                     )}
 
-                    {selectedCredential.award && (
+                    {(selectedCredential.award || selectedCredential.score) && (
                       <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/8 bg-slate-50 dark:bg-[#131B29]">
                         <div className="text-slate-400">
-                          Award Standing
+                          {selectedCredential.award ? 'Award Standing' : 'Consolidated Score'}
                         </div>
 
                         <div className="mt-1 font-semibold text-amber-500">
-                          {selectedCredential.award}
-                          {' (Score: '}
-                          {selectedCredential.score}
-                          {')'}
+                          {selectedCredential.award && selectedCredential.score
+                            ? `${selectedCredential.award} (Score: ${selectedCredential.score})`
+                            : selectedCredential.award || selectedCredential.score}
                         </div>
                       </div>
                     )}
@@ -849,14 +853,16 @@ export function EducationTimeline() {
                     {selectedCredential.duration && (
                       <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/8 bg-slate-50 dark:bg-[#131B29]">
                         <div className="text-slate-400">
-                          Duration &amp; Credits
+                          {selectedCredential.credits !== undefined
+                            ? 'Duration & Credits'
+                            : 'Course Duration'}
                         </div>
 
                         <div className="mt-1 font-semibold text-slate-900 dark:text-[#EAF2FF]">
                           {selectedCredential.duration}
-                          {' · '}
-                          {selectedCredential.credits}
-                          {' Academic Credits'}
+                          {selectedCredential.credits !== undefined
+                            ? ` · ${selectedCredential.credits} Academic Credits`
+                            : ''}
                         </div>
                       </div>
                     )}

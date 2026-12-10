@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Printer, X, Mail, Github, Linkedin } from 'lucide-react';
 import { CERTIFICATIONS, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolioData';
@@ -10,32 +10,130 @@ interface ResumeModalProps {
 
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [printError, setPrintError] = useState('');
 
   useEffect(() => {
     if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    const onAfterPrint = () => {
-      document.body.classList.remove('printing-resume');
+    setPrintError('');
+    const previousOverflow = document.body.style.overflow;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    window.addEventListener('afterprint', onAfterPrint);
     return () => {
-      document.body.style.overflow = '';
-      document.body.classList.remove('printing-resume');
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('afterprint', onAfterPrint);
     };
   }, [isOpen, onClose]);
 
-  const handlePrint = () => {
-    document.body.classList.add('printing-resume');
-    window.print();
-    setTimeout(() => {
-      document.body.classList.remove('printing-resume');
-    }, 600);
+  const handlePrint = async () => {
+    setPrintError('');
+    const sheet = document.getElementById('resume-printable-sheet');
+    if (!sheet) {
+      setPrintError('The résumé is not ready. Close it and open it again.');
+      return;
+    }
+
+    // Open synchronously from the click so popup blockers can recognize it.
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      setPrintError('The browser blocked the print tab. Allow popups for this site, then try again. In an embedded preview, open the website in its own tab first.');
+      return;
+    }
+
+    try {
+      const printDocument = printWindow.document;
+      printDocument.open();
+      printDocument.write('<!doctype html><html lang="en"><head></head><body></body></html>');
+      printDocument.close();
+      printDocument.documentElement.lang = 'en';
+      printDocument.title = PROFILE.name + ' — Resume';
+      const base = printDocument.createElement('base');
+      base.href = document.baseURI;
+      printDocument.head.appendChild(base);
+
+      const styleLoads: Promise<void>[] = [];
+      Array.from(document.styleSheets).forEach((sheet) => {
+        try {
+          const style = printDocument.createElement('style');
+          style.textContent = Array.from(sheet.cssRules)
+            .map((rule) => rule.cssText)
+            .join('\n');
+          printDocument.head.appendChild(style);
+        } catch {
+          if (!sheet.href) return;
+          const link = printDocument.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = sheet.href;
+          styleLoads.push(new Promise<void>((resolve) => {
+            const timer = printWindow.setTimeout(resolve, 5000);
+            const finish = () => {
+              printWindow.clearTimeout(timer);
+              resolve();
+            };
+            link.addEventListener('load', finish, { once: true });
+            link.addEventListener('error', finish, { once: true });
+          }));
+          printDocument.head.appendChild(link);
+        }
+      });
+
+      const printStyle = printDocument.createElement('style');
+      printStyle.textContent = `
+        @page { size: A4; margin: 12mm; }
+        html, body { margin: 0 !important; height: auto !important; overflow: visible !important; background: white !important; color: #0f172a !important; color-scheme: light; }
+        body { font-family: Arial, sans-serif; }
+        #resume-printable-sheet { display: block !important; position: static !important; inset: auto !important; width: 100% !important; max-width: 210mm !important; height: auto !important; max-height: none !important; overflow: visible !important; transform: none !important; opacity: 1 !important; margin: 0 auto !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: white !important; color: #0f172a !important; }
+        #resume-printable-sheet * { animation: none !important; transition: none !important; }
+        #resume-printable-sheet header { break-inside: avoid; }
+        #resume-printable-sheet h1, #resume-printable-sheet h2, #resume-printable-sheet h3 { break-after: avoid; }
+        #resume-printable-sheet section > div > div { break-inside: avoid; }
+        .print-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 210mm; margin: 16px auto; padding: 0 16px; font: 14px Arial, sans-serif; }
+        .print-controls button { cursor: pointer; border: 0; border-radius: 8px; padding: 10px 16px; background: #0f172a; color: white; font: inherit; }
+        @media print {
+          .print-controls, .no-print { display: none !important; }
+          #resume-printable-sheet { max-width: none !important; }
+          #resume-printable-sheet > div { padding: 0 !important; }
+          #resume-printable-sheet * { color: #0f172a !important; text-shadow: none !important; }
+        }
+      `;
+      printDocument.head.appendChild(printStyle);
+
+      const controls = printDocument.createElement('div');
+      controls.className = 'print-controls';
+      const button = printDocument.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Print / Save PDF';
+      button.addEventListener('click', () => {
+        printWindow.focus();
+        printWindow.print();
+      });
+      const hint = printDocument.createElement('span');
+      hint.textContent = 'If no dialog appears, use the browser menu → Print (Ctrl+P / Cmd+P).';
+      controls.append(button, hint);
+
+      const copy = printDocument.importNode(sheet, true);
+      copy.querySelectorAll('.no-print').forEach((node) => node.remove());
+      printDocument.body.replaceChildren(controls, copy);
+
+      await Promise.all(styleLoads);
+      await Promise.race([
+        printDocument.fonts.ready,
+        new Promise<void>((resolve) => printWindow.setTimeout(resolve, 5000)),
+      ]);
+      if (printWindow.closed) return;
+      await new Promise<void>((resolve) => {
+        printWindow.requestAnimationFrame(() => {
+          printWindow.requestAnimationFrame(() => resolve());
+        });
+      });
+      if (printWindow.closed) return;
+      printWindow.focus();
+      printWindow.print();
+    } catch {
+      setPrintError('Printing is restricted in this preview. Open the website in its own tab, open the résumé and try again.');
+    }
   };
 
   return (
@@ -89,6 +187,12 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </button>
           </div>
         </div>
+
+        {printError && (
+          <p role="alert" className="no-print mx-6 mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200">
+            {printError}
+          </p>
+        )}
 
         {/* Printable Document Body */}
         <div className="p-6 md:p-10 space-y-8">

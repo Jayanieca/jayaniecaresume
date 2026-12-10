@@ -129,8 +129,22 @@ export function SkillsSection() {
   const [isWheelHovered, setIsWheelHovered] =
     useState<boolean>(false);
 
+  const [isCompactViewport, setIsCompactViewport] =
+    useState<boolean>(
+      () => typeof window !== 'undefined' && window.innerWidth < 640
+    );
+
   const isDraggingRef = useRef(false);
   const startAngleRef = useRef(0);
+
+  useEffect(() => {
+    const syncViewport = () => {
+      setIsCompactViewport(window.innerWidth < 640);
+    };
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+    return () => window.removeEventListener('resize', syncViewport);
+  }, []);
 
   // Use hovered category if active,
   // otherwise use the selected category.
@@ -287,7 +301,7 @@ export function SkillsSection() {
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
-                className="relative w-full max-w-[420px] h-[380px] sm:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
+                className="relative w-full max-w-[420px] h-[300px] sm:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
               >
 
                 {/* Central Stationary Engineering Core */}
@@ -297,7 +311,7 @@ export function SkillsSection() {
                       activeCategory.accent.border,
                     boxShadow: `0 0 40px -6px ${activeCategory.accent.glow}`,
                   }}
-                  className="z-20 w-32 h-32 sm:w-36 sm:h-36 rounded-full border-2 bg-white/95 dark:bg-[#080B12]/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-3 text-slate-900 dark:text-[#EAF2FF] transition-all duration-500 shadow-2xl pointer-events-none"
+                  className="z-20 w-24 h-24 sm:w-36 sm:h-36 rounded-full border-2 bg-white/95 dark:bg-[#080B12]/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-2 sm:p-3 text-slate-900 dark:text-[#EAF2FF] transition-all duration-500 shadow-2xl pointer-events-none"
                 >
 
                   <Cpu
@@ -332,7 +346,7 @@ export function SkillsSection() {
                   const currentAngle =
                     (baseAngle + rotationAngle) % 360;
 
-                  const radius = 155;
+                  const radius = isCompactViewport ? 94 : 155;
 
                   const rad =
                     (currentAngle * Math.PI) / 180;
@@ -368,24 +382,26 @@ export function SkillsSection() {
                             ? `0 0 24px -4px ${cat.accent.glow}`
                             : undefined,
                       }}
-                      className={`absolute top-1/2 left-1/2 z-30 px-3.5 py-2 rounded-xl text-xs font-mono font-medium whitespace-nowrap border transition-all cursor-pointer ${
+                      className={`absolute top-1/2 left-1/2 z-30 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[10px] sm:text-xs font-mono font-medium whitespace-nowrap border transition-all cursor-pointer ${
                         isHovered || isSelected
-                          ? 'bg-slate-900 text-white dark:bg-[#00E5FF] dark:text-[#080B12] shadow-xl scale-110'
+                          ? 'bg-slate-900 text-white dark:bg-[#00E5FF] dark:text-[#080B12] shadow-xl scale-105 sm:scale-110'
                           : 'bg-white/90 dark:bg-[#0B111E]/90 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/12 hover:border-cyan-500/50'
                       }`}
                     >
 
-                      <span className="flex items-center gap-2 pointer-events-none">
+                      <span className="flex items-center gap-1.5 sm:gap-2 pointer-events-none">
 
                         <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0"
                           style={{
                             backgroundColor:
                               cat.accent.hex,
                           }}
                         />
 
-                        <span>{cat.title}</span>
+                        <span>
+                          {isCompactViewport ? cat.shortTitle : cat.title}
+                        </span>
 
                       </span>
 

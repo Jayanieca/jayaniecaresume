@@ -312,7 +312,7 @@ export default function App() {
 
         {/* Mobile navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1320] px-6 py-4 space-y-3">
+          <div className="md:hidden absolute inset-x-0 top-full border-t border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1320] px-6 py-4 space-y-3 shadow-xl">
             <div className="flex flex-col space-y-2">
               {NAV_LINKS.map((link) => (
                 <button
