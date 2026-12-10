@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
-  LayoutGroup,
   motion,
   useReducedMotion,
   useScroll,
@@ -112,23 +111,11 @@ function CaseStudyStage({
   };
 
   return (
-    <motion.div
-      key="case-study-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="project-modal-title"
-      initial={prefersReducedMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-50 bg-slate-950/75 dark:bg-[#05080F]/88 backdrop-blur-xl flex flex-col"
-    >
-      {/* Expanding Full-Screen Container */}
+      /* Expanding Full-Screen Container */
       <motion.div
         key="case-study-shell"
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92, y: 20 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 12 }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
         style={{
           boxShadow: `inset 0 0 0 1px ${project.accent.ring}`,
@@ -178,7 +165,6 @@ function CaseStudyStage({
             </button>
 
             {/* Sticky Internal Section Nav (Desktop) */}
-            <LayoutGroup id="case-study-nav">
               <nav
                 aria-label="Case study sections"
                 className="hidden md:flex items-center gap-1 p-1 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-[#131B29]/75"
@@ -190,26 +176,18 @@ function CaseStudyStage({
                       key={sec.id}
                       type="button"
                       onClick={() => jumpToInternalSection(sec.id)}
-                      className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                      style={active ? { borderColor: project.accent.ring } : undefined}
+                      className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer border ${
                         active
-                          ? 'text-slate-950 dark:text-[#EAF2FF]'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          ? 'bg-white dark:bg-[#1C273B] text-slate-950 dark:text-[#EAF2FF] shadow-xs'
+                          : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="case-study-active-section"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          style={{ borderColor: project.accent.ring }}
-                          className="absolute inset-0 rounded-lg bg-white dark:bg-[#1C273B] border shadow-xs"
-                        />
-                      )}
                       <span className="relative z-10">{sec.label}</span>
                     </button>
                   );
                 })}
               </nav>
-            </LayoutGroup>
 
             {/* Right Controls: Number Counter + Quick Prev/Next + Close */}
             <div className="flex items-center gap-2 shrink-0">
@@ -621,7 +599,6 @@ function CaseStudyStage({
           </motion.article>
         </div>
       </motion.div>
-    </motion.div>
   );
 }
 
@@ -681,18 +658,31 @@ export function ProjectDetailModal({
     };
   }, [project, onClose, onSelectProject, prevProject, nextProject]);
 
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <AnimatePresence>
       {project && prevProject && nextProject && (
-        <CaseStudyStage
-          key="case-study-stage"
-          project={project}
-          currentIdx={currentIdx}
-          prevProject={prevProject}
-          nextProject={nextProject}
-          onClose={onClose}
-          onSelectProject={onSelectProject}
-        />
+        <motion.div
+          key="case-study-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-50 bg-slate-950/75 dark:bg-[#05080F]/88 backdrop-blur-xl flex flex-col"
+        >
+          <CaseStudyStage
+            project={project}
+            currentIdx={currentIdx}
+            prevProject={prevProject}
+            nextProject={nextProject}
+            onClose={onClose}
+            onSelectProject={onSelectProject}
+          />
+        </motion.div>
       )}
     </AnimatePresence>
   );

@@ -66,6 +66,7 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   focus: string;
+  note?: string;
 }
 
 export interface FaqEntry {
@@ -570,17 +571,18 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'nptel-hci',
-    title: 'Design & Implementation of Human-Computer Interfaces (Elite)',
+    title: 'Design & Implementation of Human-Computer Interfaces',
     issuer: 'NPTEL — IIT Guwahati',
     date: 'October 2026',
     focus: 'User-centered interface engineering, empirical usability evaluation, and interaction paradigms.',
   },
   {
     id: 'azure-ai103',
-    title: 'Azure AI Apps and Agents Developer Associate (AI-103)',
+    title: 'Azure AI Apps and Agents Developer Associate (AI-103) Course',
     issuer: 'Ethnus — Codemithra',
     date: 'July 2026',
     focus: 'Cloud AI application architecture, agent orchestration, and production service integration.',
+    note: 'Course-completion certificate issued by Ethnus — Codemithra; not an independently earned official Microsoft certification.',
   },
 ];
 
@@ -617,7 +619,7 @@ export const PORTFOLIO_FAQ: FaqEntry[] = [
     id: 'certifications',
     question: 'What certifications does Jayanieca hold?',
     answer:
-      'Verified credentials across industrial engineering and AI: L&T EduTech VLSI Chip Design (Grade A+), NPTEL IIT Guwahati HCI (Elite 70%), Ethnus Azure AI-103, and 5 Claude Academy AI certifications.',
+      'Credentials listed in the vault: L&T EduTech VLSI Chip Design (Grade A+), NPTEL IIT Guwahati HCI (70%), Ethnus Azure AI-103 course-completion certificate (not an official Microsoft certification), and 5 Claude Academy AI course-completion badges.',
     relatedSection: '#education',
   },
   {

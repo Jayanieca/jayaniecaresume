@@ -267,7 +267,7 @@ export function SkillsSection() {
         {/* Centralized Rotating Technology Wheel */}
         <TiltCard
           disableTilt
-          className="gradient-border-card rounded-3xl border border-slate-200 dark:border-white/10 bg-white/92 dark:bg-[#131B29]/92 p-6 md:p-10 backdrop-blur-xl relative overflow-hidden"
+          className="gradient-border-card rounded-3xl border border-slate-200 dark:border-white/10 bg-white/92 dark:bg-[#131B29]/92 p-3.5 sm:p-6 md:p-10 backdrop-blur-xl relative overflow-hidden"
         >
 
           {/* Ambient lighting backing */}
@@ -287,7 +287,7 @@ export function SkillsSection() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
             {/* Left: Rotating Circular Wheel */}
-            <div className="lg:col-span-6 flex flex-col items-center justify-center py-6">
+            <div className="lg:col-span-6 flex flex-col items-center justify-center py-4 sm:py-6">
 
               <div
                 onMouseEnter={() =>
@@ -297,11 +297,20 @@ export function SkillsSection() {
                   setIsWheelHovered(false);
                   setHoveredCatId(null);
                 }}
+                onFocusCapture={() =>
+                  setIsWheelHovered(true)
+                }
+                onBlurCapture={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setIsWheelHovered(false);
+                    setHoveredCatId(null);
+                  }
+                }}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
-                className="relative w-full max-w-[420px] h-[300px] sm:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
+                className="relative w-full max-w-[320px] sm:max-w-[476px] h-[285px] sm:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
               >
 
                 {/* Central Stationary Engineering Core */}
@@ -311,21 +320,21 @@ export function SkillsSection() {
                       activeCategory.accent.border,
                     boxShadow: `0 0 40px -6px ${activeCategory.accent.glow}`,
                   }}
-                  className="z-20 w-24 h-24 sm:w-36 sm:h-36 rounded-full border-2 bg-white/95 dark:bg-[#080B12]/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-2 sm:p-3 text-slate-900 dark:text-[#EAF2FF] transition-all duration-500 shadow-2xl pointer-events-none"
+                  className="z-20 w-[68px] h-[68px] sm:w-28 sm:h-28 rounded-full border-2 bg-white/95 dark:bg-[#080B12]/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-1.5 sm:p-2.5 text-slate-900 dark:text-[#EAF2FF] transition-all duration-500 shadow-2xl pointer-events-none"
                 >
 
                   <Cpu
-                    className="w-5 h-5 mb-1"
+                    className="w-3.5 h-3.5 sm:w-5 sm:h-5 mb-0.5 sm:mb-1"
                     style={{
                       color: activeCategory.accent.hex,
                     }}
                   />
 
-                  <span className="text-[9px] font-mono tracking-widest text-slate-500 dark:text-slate-400">
+                  <span className="text-[7px] sm:text-[9px] font-mono tracking-widest text-slate-500 dark:text-slate-400">
                     CORE
                   </span>
 
-                  <span className="text-xs font-bold truncate max-w-full">
+                  <span className="text-[9px] sm:text-[11px] font-bold truncate max-w-full">
                     {activeCategory.shortTitle}
                   </span>
 
@@ -334,7 +343,7 @@ export function SkillsSection() {
                 {/* Circular Orbit Ring */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-[8%] rounded-full border border-dashed border-slate-300 dark:border-white/15 pointer-events-none"
+                  className="absolute w-[192px] h-[192px] sm:w-[316px] sm:h-[316px] rounded-full border border-dashed border-slate-300 dark:border-white/15 pointer-events-none"
                 />
 
                 {/* Rotating Technology Group Nodes */}
@@ -346,7 +355,7 @@ export function SkillsSection() {
                   const currentAngle =
                     (baseAngle + rotationAngle) % 360;
 
-                  const radius = isCompactViewport ? 94 : 155;
+                  const radius = isCompactViewport ? 96 : 158;
 
                   const rad =
                     (currentAngle * Math.PI) / 180;
@@ -362,9 +371,14 @@ export function SkillsSection() {
                     !hoveredCatId;
 
                   return (
-                    <motion.div
+                    <motion.button
                       key={cat.id}
+                      type="button"
+                      aria-pressed={selectedCatId === cat.id}
                       onMouseEnter={() =>
+                        setHoveredCatId(cat.id)
+                      }
+                      onFocus={() =>
                         setHoveredCatId(cat.id)
                       }
                       onClick={(e) => {
@@ -382,14 +396,14 @@ export function SkillsSection() {
                             ? `0 0 24px -4px ${cat.accent.glow}`
                             : undefined,
                       }}
-                      className={`absolute top-1/2 left-1/2 z-30 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[10px] sm:text-xs font-mono font-medium whitespace-nowrap border transition-all cursor-pointer ${
+                      className={`absolute top-1/2 left-1/2 z-30 px-1.5 py-1 sm:px-3 sm:py-1.5 rounded-xl text-[9.5px] sm:text-xs font-mono font-medium max-w-[88px] sm:max-w-[138px] text-center whitespace-normal leading-tight border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-500 ${
                         isHovered || isSelected
-                          ? 'bg-slate-900 text-white dark:bg-[#00E5FF] dark:text-[#080B12] shadow-xl scale-105 sm:scale-110'
+                          ? 'bg-slate-900 text-white dark:bg-[#00E5FF] dark:text-[#080B12] shadow-xl scale-105'
                           : 'bg-white/90 dark:bg-[#0B111E]/90 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/12 hover:border-cyan-500/50'
                       }`}
                     >
 
-                      <span className="flex items-center gap-1.5 sm:gap-2 pointer-events-none">
+                      <span className="flex items-center justify-center gap-1.5 sm:gap-2 pointer-events-none">
 
                         <span
                           className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0"
@@ -405,7 +419,7 @@ export function SkillsSection() {
 
                       </span>
 
-                    </motion.div>
+                    </motion.button>
                   );
                 })}
 

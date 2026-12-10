@@ -195,12 +195,18 @@ export function EducationTimeline() {
 
   const imageContainerRef =
     useRef<HTMLDivElement | null>(null);
+  const closeButtonRef =
+    useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef =
+    useRef<HTMLElement | null>(null);
 
   const featured = CREDENTIALS.slice(0, 3);
   const badges = CREDENTIALS.slice(3);
 
   const openCredentialModal = useCallback(
     (credential: CredentialItem) => {
+      previousFocusRef.current =
+        document.activeElement as HTMLElement | null;
       setSelectedCredential(credential);
       setZoomLevel(1);
       setPan({ x: 0, y: 0 });
@@ -216,6 +222,13 @@ export function EducationTimeline() {
     setPan({ x: 0, y: 0 });
     setIsDragging(false);
     setIsFullscreen(false);
+    const toRestore = previousFocusRef.current;
+    previousFocusRef.current = null;
+    if (toRestore && typeof toRestore.focus === 'function') {
+      window.setTimeout(() => {
+        toRestore.focus({ preventScroll: true });
+      }, 40);
+    }
   }, []);
 
   const handleZoomIn = useCallback(() => {
@@ -240,6 +253,14 @@ export function EducationTimeline() {
     setZoomLevel(1);
     setPan({ x: 0, y: 0 });
   }, []);
+
+  useEffect(() => {
+    if (!selectedCredential) return;
+    const timer = window.setTimeout(() => {
+      closeButtonRef.current?.focus({ preventScroll: true });
+    }, 40);
+    return () => window.clearTimeout(timer);
+  }, [selectedCredential]);
 
   useEffect(() => {
     if (!selectedCredential) return;
@@ -421,9 +442,11 @@ export function EducationTimeline() {
                 delay={index * 0.06}
                 className="flex"
               >
-                <div
+                <button
+                  type="button"
                   onClick={() => openCredentialModal(cert)}
-                  className="w-full h-full cursor-pointer group"
+                  aria-label={`Inspect ${cert.title} certificate from ${cert.issuer}`}
+                  className="w-full h-full cursor-pointer group text-left rounded-2xl focus-visible:outline-2 focus-visible:outline-cyan-500"
                 >
                   <TiltCard className="w-full h-full gradient-border-card rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#131B29] p-5 md:p-6 flex flex-col justify-between group-hover:border-cyan-500/50 group-hover:shadow-lg transition-all">
                     <div>
@@ -499,7 +522,7 @@ export function EducationTimeline() {
                       </span>
                     </div>
                   </TiltCard>
-                </div>
+                </button>
               </RevealBlock>
             ))}
           </div>
@@ -525,9 +548,11 @@ export function EducationTimeline() {
                 delay={index * 0.04}
                 className="flex"
               >
-                <div
+                <button
+                  type="button"
                   onClick={() => openCredentialModal(badge)}
-                  className="w-full h-full cursor-pointer group"
+                  aria-label={`Inspect ${badge.title} badge from ${badge.issuer}`}
+                  className="w-full h-full cursor-pointer group text-left rounded-xl focus-visible:outline-2 focus-visible:outline-violet-500"
                 >
                   <TiltCard className="w-full h-full gradient-border-card rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#131B29] p-3.5 flex flex-col justify-between group-hover:border-violet-500/50 group-hover:shadow-md transition-all">
                     <div>
@@ -564,7 +589,7 @@ export function EducationTimeline() {
                       </span>
                     </div>
                   </TiltCard>
-                </div>
+                </button>
               </RevealBlock>
             ))}
           </div>
@@ -577,6 +602,7 @@ export function EducationTimeline() {
               key="credential-modal"
               role="dialog"
               aria-modal="true"
+              aria-labelledby="credential-modal-title"
               data-lenis-prevent
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -630,7 +656,10 @@ export function EducationTimeline() {
                       </span>
                     </span>
 
-                    <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-[#EAF2FF] truncate mt-0.5">
+                    <h3
+                      id="credential-modal-title"
+                      className="text-sm sm:text-base font-semibold text-slate-900 dark:text-[#EAF2FF] truncate mt-0.5"
+                    >
                       {selectedCredential.title}
                     </h3>
                   </div>
@@ -646,7 +675,8 @@ export function EducationTimeline() {
                           type="button"
                           onClick={handleResetZoom}
                           title="Reset zoom (0)"
-                          className="hover:text-cyan-600 dark:hover:text-[#00E5FF] ml-1 p-0.5"
+                          aria-label="Reset zoom"
+                          className="hover:text-cyan-600 dark:hover:text-[#00E5FF] ml-1 p-0.5 cursor-pointer"
                         >
                           <RotateCcw className="w-3 h-3" />
                         </button>
@@ -698,11 +728,12 @@ export function EducationTimeline() {
                     </button>
 
                     <button
+                      ref={closeButtonRef}
                       type="button"
                       onClick={closeCredentialModal}
                       title="Close viewer (Esc)"
                       aria-label="Close modal"
-                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-white/12 bg-white dark:bg-[#131B29] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-red-500/50 hover:text-red-500 transition-colors ml-1"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-white/12 bg-white dark:bg-[#131B29] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-red-500/50 hover:text-red-500 transition-colors ml-1 cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>

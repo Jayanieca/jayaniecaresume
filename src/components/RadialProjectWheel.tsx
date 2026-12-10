@@ -554,6 +554,7 @@ export function RadialProjectWheel({
         onPointerMove={handleStagePointerMove}
         onPointerUp={finishDrag}
         onPointerCancel={finishDrag}
+        onDragStart={(e) => e.preventDefault()}
         className={`relative z-20 w-full h-[350px] sm:h-[400px] lg:h-[440px] flex items-center justify-center touch-pan-y select-none cursor-grab active:cursor-grabbing transition-[filter] duration-300 ${
           isExpanding ? 'blur-[3px]' : ''
         }`}

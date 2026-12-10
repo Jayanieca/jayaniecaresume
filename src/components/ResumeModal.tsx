@@ -318,15 +318,22 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.id}
-                  className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-sm"
+                  className="space-y-0.5 text-sm"
                 >
-                  <div>
-                    <span className="font-semibold">{cert.title}</span>
-                    <span className="text-slate-600 dark:text-slate-300"> — {cert.issuer}</span>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                    <div>
+                      <span className="font-semibold">{cert.title}</span>
+                      <span className="text-slate-600 dark:text-slate-300"> — {cert.issuer}</span>
+                    </div>
+                    <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                      {cert.date}
+                    </span>
                   </div>
-                  <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                    {cert.date}
-                  </span>
+                  {cert.note && (
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {cert.note}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

@@ -305,7 +305,8 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
           src={project.conceptImage}
           alt={project.conceptImageAlt || `${project.title} concept render`}
           referrerPolicy="no-referrer"
-          loading="lazy"
+          loading={compact ? 'lazy' : 'eager'}
+          draggable={false}
           onError={() => setImgFailed(true)}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
